@@ -1,0 +1,355 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Panel Kai</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono&family=Space+Grotesk:wght@500;700&display=swap">
+<style>
+:root{--bg:#f1f4f7;--surface:#fff;--surface-2:#e8edf2;--line:#d5dce4;--fg:#131a21;--muted:#576573;--accent:#c2410c;--accent-ink:#fff;--good:#1b7f52;--bad:#bf3b2b;
+--display:"Space Grotesk",system-ui,sans-serif;--sans:"Inter",system-ui,sans-serif;--mono:"JetBrains Mono",ui-monospace,monospace}
+@media (prefers-color-scheme:dark){:root{--bg:#0d1216;--surface:#151c22;--surface-2:#1d262e;--line:#29343d;--fg:#e7ecf0;--muted:#8e9ba7;--accent:#ff7d45;--accent-ink:#1b0c04;--good:#46c088;--bad:#ff7f6e;color-scheme:dark}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:14.5px/1.5 var(--sans)}
+[hidden]{display:none!important}
+button,input,select{font:inherit;color:inherit}:focus-visible{outline:2px solid var(--accent);outline-offset:2px}h1,h2,h3,p{margin:0}
+.wrap{max-width:1180px;margin:0 auto;padding:20px 16px 48px;display:flex;flex-direction:column;gap:20px}
+.top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px}
+.brand{display:flex;align-items:center;gap:12px}.mark{width:44px;height:44px;border-radius:6px;background:#000;color:#fff;display:grid;place-items:center;font:700 15px var(--display)}
+h1{font:700 24px/1.1 var(--display)}.sub{color:var(--muted);font-size:13px}
+.quick{display:flex;flex-wrap:wrap;gap:8px}
+.btn{border:1px solid var(--line);background:var(--surface);padding:7px 12px;border-radius:6px;cursor:pointer;font-weight:500;line-height:1.2}.btn:hover{border-color:var(--muted)}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}.btn.small{padding:4px 8px;font-size:12.5px}.btn[data-armed]{border-color:var(--bad);color:var(--bad)}
+#estado:not(:empty){padding:9px 12px;border:1px solid var(--line);border-left:3px solid var(--accent);background:var(--surface);border-radius:6px}
+body{display:grid;grid-template-columns:250px minmax(0,1fr);min-height:100vh;min-width:1000px}
+body.fuera{display:block}
+nav{position:sticky;top:0;height:100vh;overflow-y:auto;background:var(--surface);border-right:1px solid var(--line);padding:16px;display:flex;flex-direction:column;gap:4px}
+.brand{display:flex;align-items:center;gap:12px;margin-bottom:8px}.mark{width:44px;height:44px;border-radius:8px;background:#000;color:#fff;display:grid;place-items:center;font:700 15px var(--display);flex:none}
+h1{font:700 19px/1.2 var(--display)}.sub{color:var(--muted);font-size:13px}
+.grupo{font:700 11px var(--display);letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin:16px 0 4px 10px}
+nav [data-v]{text-align:left;border:0;background:none;border-radius:8px;padding:10px;color:var(--muted);cursor:pointer;font-weight:500}
+nav [data-v][aria-current="page"]{background:color-mix(in srgb,var(--accent) 15%,transparent);color:var(--accent)}
+.pie{margin-top:auto;display:flex;flex-direction:column;gap:12px;padding-top:12px}
+.yo{display:flex;align-items:center;gap:10px}.yo>span:nth-child(2){flex:1;min-width:0;overflow-wrap:anywhere;font-weight:600}
+.av{width:36px;height:36px;border-radius:8px;background:var(--surface-2);display:grid;place-items:center;font-weight:700;object-fit:cover;flex:none}
+.roles{display:flex;flex-wrap:wrap;gap:4px}.rol{font:500 11.5px var(--mono);padding:1px 6px;border-radius:3px;border:1px solid var(--line)}.rol i{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:5px;background:var(--c)}
+.cont{padding:24px;display:flex;flex-direction:column;gap:18px;min-width:0;max-width:1100px;width:100%}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px}.top h2{font:700 24px var(--display)}
+.dos{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:18px;align-items:start}.par{display:grid;grid-template-columns:1fr 1fr;gap:18px;align-items:start}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:16px;min-width:0}.card h3{font:700 16px var(--display);margin-bottom:8px}
+.btn{border:1px solid var(--line);background:var(--surface);padding:7px 12px;border-radius:6px;cursor:pointer;font-weight:500;line-height:1.2}.btn:hover{border-color:var(--muted)}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}.btn.small{padding:4px 8px;font-size:12.5px}.btn[data-armed]{border-color:var(--bad);color:var(--bad)}
+.discord{background:#5865f2!important;border-color:#5865f2!important;color:#fff!important;padding:11px 20px}
+#estado:not(:empty){padding:9px 12px;border:1px solid var(--line);border-left:3px solid var(--accent);background:var(--surface);border-radius:6px}
+.item{display:grid;grid-template-columns:48px minmax(0,1fr) auto;gap:12px;align-items:center;padding:9px 0;border-top:1px solid var(--line)}.item.off .tt{color:var(--muted);text-decoration:line-through}
+.thumb{width:48px;height:48px;border-radius:6px;background:var(--surface-2);object-fit:cover;display:grid;place-items:center;font:700 16px var(--display)}
+.tt{font-weight:500;overflow-wrap:anywhere}.pmeta,.hint,.none{color:var(--muted);font-size:12.5px}.act{display:flex;gap:6px}
+.bar{display:block;height:8px;background:var(--surface-2);border-radius:2px;overflow:hidden;margin:4px 0 8px}.bar i{display:block;height:100%;background:var(--accent)}
+.fila{display:flex;justify-content:space-between;gap:10px;align-items:center;padding:9px 0;border-top:1px solid var(--line)}.fila.done .tt{color:var(--muted);text-decoration:line-through}
+.fila select{padding:5px;border:1px solid var(--line);border-radius:6px;background:var(--bg)}
+form,.pila{display:flex;flex-direction:column;gap:12px}
+.f{display:flex;flex-direction:column;gap:4px;font-size:12.5px;font-weight:500;color:var(--muted);min-width:0}
+.f input,.f select{width:100%;padding:8px 10px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--fg);font-size:14.5px}.f input[type=color]{height:38px;padding:3px}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}label.check{display:flex;gap:8px;align-items:center}
+.login{max-width:420px;margin:0 auto;padding:16vh 16px;text-align:center;display:flex;flex-direction:column;gap:14px;align-items:center}
+</style>
+</head>
+<body>
+
+<div class="login" id="login">
+  <div class="mark" aria-hidden="true">KAI</div><h1>Panel de Kai</h1>
+  <p id="login-msg" class="hint">Entra con tu cuenta de Discord.</p>
+  <button class="btn discord" id="entrar">Iniciar sesión con Discord</button>
+  <button class="btn" id="demo" hidden>Ver en modo de demostración</button>
+</div>
+<nav id="menu" hidden>
+  <div class="brand"><div class="mark" aria-hidden="true">KAI</div><div><h1>Kai</h1><p class="sub">Panel de control</p></div></div>
+  <p class="grupo">Desarrollo</p>
+  <button data-v="tareas">Tareas</button><button data-v="changelog">Changelog</button><button data-v="miembros">Miembros y roles</button>
+  <p class="grupo adm">Tienda</p>
+  <button class="adm" data-v="productos">Productos</button><button class="adm" data-v="slider">Slide principal</button><button class="adm" data-v="ajustes">Ajustes y publicación</button>
+  <div class="pie"><button class="btn" id="reporte">Reporte para Discord</button><div class="yo" id="yo"></div><div class="roles" id="misroles"></div></div>
+</nav>
+<div class="cont" id="app" hidden>
+  <header class="top"><h2 id="titulo"></h2><button class="btn primary" id="publicar">Publicar en la tienda</button></header>
+  <p id="estado" role="status"></p>
+
+  <section data-s="tareas" class="dos">
+    <div class="card" id="tareas"></div>
+    <form class="card" id="fk"><h3>Nueva tarea</h3>
+      <label class="f">Tarea<input id="k-titulo" maxlength="140" required></label>
+      <label class="f">Responsable<select id="k-quien"></select></label>
+      <label class="f">Estado<select id="k-estado"><option value="pendiente">Pendiente</option><option value="en curso">En curso</option><option value="hecha">Hecha</option></select></label>
+      <button class="btn primary">Añadir tarea</button></form>
+  </section>
+  <section data-s="changelog" class="card" id="changelog"></section>
+  <section data-s="miembros" class="card" id="miembros"></section>
+
+  <section data-s="productos" class="dos">
+    <div class="card" id="productos"></div>
+    <form class="card" id="fp"><h3 id="p-h">Nuevo producto</h3>
+      <label class="f">Nombre<input id="p-nombre" required></label>
+      <div class="row2"><label class="f">Categoría<input id="p-cat" list="lc" required></label><label class="f">Precio MXN<input id="p-precio" type="number" min="1" step="0.01" required></label></div>
+      <datalist id="lc"></datalist>
+      <label class="f">Tallas (separadas con comas)<input id="p-tallas" required></label>
+      <label class="f">Foto<input id="p-foto" type="file" accept="image/*"></label>
+      <div class="row2"><label class="f">Dibujo sin foto<select id="p-dibujo"><option>playera</option><option>sudadera</option><option>pantalon</option><option>gorra</option><option>bolsa</option></select></label><label class="f">Color<input id="p-color" type="color" value="#232733"></label></div>
+      <label class="check"><input type="checkbox" id="p-activo" checked> Visible en la tienda</label>
+      <button class="btn primary" id="p-ok">Añadir producto</button>
+      <button class="btn" type="button" id="p-sinfoto" hidden>Quitar foto</button><button class="btn" type="button" id="p-limpiar">Cancelar / limpiar</button></form>
+  </section>
+  <section data-s="slider" class="par">
+    <div class="card" id="enslide"></div><div class="card" id="disponibles"></div>
+  </section>
+  <section data-s="ajustes" class="par">
+    <div class="card pila"><h3>Tienda</h3><a class="btn" href="/" target="_blank">Ver la tienda</a>
+      <label class="f">WhatsApp (52 + 10 dígitos)<input id="whatsapp"></label>
+      <button class="btn" id="bajar">Descargar datos.json</button><label class="btn">Abrir datos.json<input id="abrir" type="file" accept=".json" hidden></label></div>
+    <div class="card pila"><h3>Publicación</h3><p class="hint">Toca <b>Publicar en la tienda</b> y los cambios se ven al momento. Solo los admins pueden publicar.</p><button class="btn" id="cargar">Volver a cargar datos publicados</button></div>
+  </section>
+</div>
+<script>
+// El servidor entrega la configuración en /api/config.
+const CONFIG = { discordClientId: "", equipoUrl: "/api/equipo" };
+const $ = id => document.getElementById(id);
+const esc = v => String(v ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+let cargado = false, cambios = false, D = {whatsapp:"",pagoUrl:"",productos:[],slider:[]};
+let editando = null, fotoNueva = null, vista = "tareas";
+const estado = t => $("estado").textContent = t;
+const tocar = () => { cambios = true; estado("Cambios de la tienda sin publicar."); };
+const base = () => location.origin + "/";
+const ver = f => { try { return f.startsWith("data:") || !base() ? f : new URL(f, base()).href; } catch { return f; } };
+const mini = p => p.foto ? `<img class="thumb" src="${esc(ver(p.foto))}" alt="">` : `<span class="thumb">${esc(p.nombre[0] || "?")}</span>`;
+const info = p => `<span><span class="tt">${esc(p.nombre)}</span><br><span class="pmeta">${esc(p.cat)} · $${p.precio} · ${esc(p.tallas.join(", "))}</span></span>`;
+const btn = (a, i, t, extra="") => `<button class="btn small" data-a="${a}" data-i="${i}" ${extra}>${t}</button>`;
+
+// ---------- menú ----------
+const TITULOS = {tareas:"Tareas",changelog:"Changelog",miembros:"Miembros y roles",productos:"Productos",slider:"Slide principal",ajustes:"Ajustes y publicación"};
+const DE_TIENDA = ["productos","slider","ajustes"];
+function ir(v){
+  vista = v; $("titulo").textContent = TITULOS[v];
+  document.querySelectorAll("[data-s]").forEach(s => s.hidden = s.dataset.s !== v);
+  document.querySelectorAll("[data-v]").forEach(b => b.dataset.v === v ? b.setAttribute("aria-current","page") : b.removeAttribute("aria-current"));
+  $("publicar").hidden = !DE_TIENDA.includes(v);
+}
+document.querySelectorAll("[data-v]").forEach(b => b.onclick = () => ir(b.dataset.v));
+
+// ---------- tienda ----------
+function pintar(){
+  D.slider = D.slider || (D.slides || []).map(x => x.producto).filter(Boolean);
+  delete D.slides;
+  D.slider = [...new Set(D.slider)].filter(id => D.productos.some(p => p.id === id));
+  const P = D.productos;
+  $("productos").innerHTML = `<h3>${P.length} productos</h3>` + (P.map((p,i) => `<div class="item${p.activo === false ? " off" : ""}">${mini(p)}${info(p)}<span class="act">${btn("editar",i,"Editar")}${btn("subir",i,"↑",'aria-label="Subir"')}${btn("bajar",i,"↓",'aria-label="Bajar"')}${btn("borrar",i,"Borrar")}</span></div>`).join("") || `<p class="none">Aún no hay productos.</p>`);
+  $("enslide").innerHTML = `<h3>En el slide (${D.slider.length})</h3><p class="hint">Salen en este orden. Los productos ocultos no se muestran.</p>` + (D.slider.map((id,i) => { const p = P.find(p => p.id === id);
+    return `<div class="item${p.activo === false ? " off" : ""}">${mini(p)}${info(p)}<span class="act">${btn("s-subir",i,"↑",'aria-label="Subir"')}${btn("s-bajar",i,"↓",'aria-label="Bajar"')}${btn("s-quitar",i,"Quitar")}</span></div>`; }).join("") || `<p class="none">El slide está vacío. Añade productos de la lista.</p>`);
+  $("disponibles").innerHTML = `<h3>Productos disponibles</h3>` + (P.filter(p => !D.slider.includes(p.id) && p.activo !== false).map(p => `<div class="item">${mini(p)}${info(p)}<span class="act">${btn("s-poner",p.id,"Añadir")}</span></div>`).join("") || `<p class="none">Todos los productos visibles ya están en el slide.</p>`);
+  $("lc").innerHTML = [...new Set(P.map(p => p.cat))].map(c => `<option value="${esc(c)}">`).join("");
+  $("whatsapp").value = D.whatsapp;
+}
+const CAMPOS = ["nombre","cat","precio","tallas","dibujo","color"];
+function limpiar(){
+  editando = fotoNueva = null; $("fp").reset(); $("p-sinfoto").hidden = true;
+  $("p-h").textContent = "Nuevo producto"; $("p-ok").textContent = "Añadir producto";
+}
+$("p-limpiar").onclick = limpiar;
+$("p-sinfoto").onclick = () => { fotoNueva = ""; $("p-foto").value = ""; $("p-sinfoto").hidden = true; };
+$("p-foto").onchange = async e => {
+  if (!e.target.files[0]) return;
+  try {
+    const img = await createImageBitmap(e.target.files[0]);
+    const k = Math.min(1, 900 / Math.max(img.width, img.height));
+    const c = document.createElement("canvas"); c.width = img.width*k; c.height = img.height*k;
+    const g = c.getContext("2d"); g.fillStyle = "#fff"; g.fillRect(0,0,c.width,c.height); g.drawImage(img,0,0,c.width,c.height);
+    fotoNueva = c.toDataURL("image/jpeg", .82);
+  } catch { e.target.value = ""; estado("No se pudo leer esa imagen. Usa JPG o PNG."); }
+};
+$("fp").onsubmit = e => {
+  e.preventDefault();
+  const v = {}; for (const k of CAMPOS) v[k] = $("p-"+k).value.trim();
+  v.precio = Number(v.precio); v.tallas = v.tallas.split(",").map(s => s.trim()).filter(Boolean);
+  if (!v.nombre || !v.cat || !v.tallas.length) return estado("Faltan nombre, categoría o tallas.");
+  const x = editando || {id:Math.max(0,...D.productos.map(p => p.id))+1, foto:""};
+  Object.assign(x, v, {activo:$("p-activo").checked}); if (fotoNueva !== null) x.foto = fotoNueva;
+  if (!editando) D.productos.push(x);
+  limpiar(); tocar(); pintar();
+};
+const mover = (l,i,d) => { if (l[i+d] !== undefined) [l[i],l[i+d]] = [l[i+d],l[i]]; };
+$("app").addEventListener("click", e => {
+  const b = e.target.closest("[data-a]"); if (!b) return;
+  const a = b.dataset.a, i = +b.dataset.i, P = D.productos;
+  if (a === "editar") {
+    limpiar(); const x = editando = P[i];
+    for (const k of CAMPOS) $("p-"+k).value = k === "tallas" ? x.tallas.join(", ") : x[k] ?? "";
+    $("p-activo").checked = x.activo !== false; $("p-sinfoto").hidden = !x.foto;
+    $("p-h").textContent = "Editar producto"; $("p-ok").textContent = "Guardar cambios"; return;
+  }
+  if (a === "borrar") {
+    if (!b.dataset.armed) { b.dataset.armed = "1"; b.textContent = "¿Seguro?"; setTimeout(() => { delete b.dataset.armed; b.textContent = "Borrar"; }, 3000); return; }
+    if (editando === P[i]) limpiar(); P.splice(i,1);
+  }
+  if (a === "subir") mover(P,i,-1);
+  if (a === "bajar") mover(P,i,1);
+  if (a === "s-subir") mover(D.slider,i,-1);
+  if (a === "s-bajar") mover(D.slider,i,1);
+  if (a === "s-quitar") D.slider.splice(i,1);
+  if (a === "s-poner") D.slider.push(i);
+  tocar(); pintar();
+});
+for (const k of ["whatsapp"]) $(k).oninput = e => { D[k] = e.target.value.trim(); tocar(); };
+function revisar(){
+  const malo = D.productos.find(p => !p.nombre || !p.cat || !(p.precio > 0) || !p.tallas.length);
+  if (malo) estado(`Revisa "${malo.nombre || "producto sin nombre"}": necesita nombre, categoría, precio y talla.`);
+  return !malo;
+}
+$("bajar").onclick = () => {
+  if (!revisar()) return;
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(new Blob([JSON.stringify(D,null,1)],{type:"application/json"}));
+  a.download = "datos.json"; a.click(); estado("Descargado. Súbelo junto a index.html.");
+};
+$("abrir").onchange = async e => {
+  try {
+    const x = JSON.parse(await e.target.files[0].text());
+    if (!Array.isArray(x.productos) || !Array.isArray(x.slides)) throw 0;
+    D = x; cargado = true; limpiar(); pintar(); tocar();
+  } catch { estado("Ese archivo no es un datos.json de la tienda."); }
+};
+
+$("publicar").onclick = async () => {
+  if (yo.demo) return estado("En la demostración no se publica. Configura Discord.");
+  if (!cargado) return estado("Primero carga los datos de la tienda, para no borrar lo que ya tienes.");
+  if (!revisar()) return;
+  $("publicar").disabled = true; estado("Publicando…");
+  try {
+    const r = await fetch("/api/datos", {method:"PUT", headers:{Authorization:`Bearer ${sesion}`, "Content-Type":"application/json"}, body:JSON.stringify(D)});
+    const d = await r.json();
+    if (!r.ok) throw new Error(d.error);
+    D = d.datos; cambios = false; limpiar(); pintar(); estado("Publicado. La tienda ya está actualizada.");
+  } catch (e) { estado(`No se pudo publicar: ${e.message}`); }
+  $("publicar").disabled = false;
+};
+onbeforeunload = e => { if (cambios) e.preventDefault(); };
+async function cargar(){
+  try {
+    const r = await fetch("/datos.json", {cache:"no-store"});
+    if (!r.ok) throw 0;
+    D = await r.json(); limpiar(); cargado = true; cambios = false; pintar(); estado("");
+  } catch { pintar(); estado("No se pudieron cargar los datos."); }
+}
+$("cargar").onclick = () => { if (!cambios || confirm("Se perderán los cambios sin publicar. ¿Continuar?")) cargar(); };
+
+// ---------- Discord y desarrollo ----------
+let yo = null, miembros = [], tareas = [], cambiosLog = [], sesion = "";
+let listo = false;
+const volver = location.origin + location.pathname;
+const guardado = (k, v) => { try { if (v === undefined) return sessionStorage.getItem(k) || ""; v ? sessionStorage.setItem(k, v) : sessionStorage.removeItem(k); } catch { return ""; } };
+async function equipo(metodo, cuerpo){
+  const r = await fetch(CONFIG.equipoUrl, {method:metodo, headers:{Authorization:`Bearer ${sesion}`, "Content-Type":"application/json"}, body:cuerpo && JSON.stringify(cuerpo)});
+  const d = await r.json();
+  if (!r.ok) throw Object.assign(new Error(d.error), {status:r.status, id:d.id});
+  return d;
+}
+const guardarDemo = () => { try { localStorage.setItem("kai-demo", JSON.stringify({tareas, cambiosLog})); } catch {} };
+const avatar = m => m.avatar ? `<img class="av" src="${esc(m.avatar)}" alt="">` : `<span class="av">${esc((m.nombre || "?")[0])}</span>`;
+const roles = m => (m.roles || []).map(r => `<span class="rol"><i style="--c:${esc(r.color)}"></i>${esc(r.nombre)}</span>`).join("") || `<span class="pmeta">Sin roles de Discord</span>`;
+const nombre = id => miembros.find(m => m.id === id)?.nombre || "Sin asignar";
+const hechas = () => tareas.filter(t => t.estado === "hecha").length;
+
+function pintarDev(){
+  const n = hechas(), pct = tareas.length ? Math.round(n/tareas.length*100) : 0;
+  const fila = t => {
+    const puedo = yo.rol === "admin" || t.quien === yo.id;
+    return `<div class="fila${t.estado === "hecha" ? " done" : ""}"><span><span class="tt">${esc(t.titulo)}</span><br><span class="pmeta">${esc(nombre(t.quien))}</span></span>
+      <span class="act"><select data-tk="${esc(t.id)}" aria-label="Estado de ${esc(t.titulo)}" ${puedo ? "" : "disabled"}>${["pendiente","en curso","hecha"].map(e => `<option${e === t.estado ? " selected" : ""}>${e}</option>`).join("")}</select>
+      ${yo.rol === "admin" ? `<button class="btn small" data-tb="${esc(t.id)}">Borrar</button>` : ""}</span></div>`;
+  };
+  $("tareas").innerHTML = `<h3>Avance ${pct}%</h3><span class="bar"><i style="width:${pct}%"></i></span><p class="pmeta">${n} de ${tareas.length} hechas</p>` +
+    (["en curso","pendiente","hecha"].map(e => { const l = tareas.filter(t => t.estado === e).sort((a,b) => a.creada - b.creada);
+      return l.length ? `<p class="grupo">${e} (${l.length})</p>${l.map(fila).join("")}` : ""; }).join("") || `<p class="none">Aún no hay tareas.</p>`);
+  $("changelog").innerHTML = cambiosLog.map(c => `<div class="fila"><span><span class="tt">${esc(c.texto)}</span><br><span class="pmeta">${esc(c.quien)}</span></span><span class="pmeta">${new Date(c.fecha).toLocaleString("es-MX",{dateStyle:"medium",timeStyle:"short"})}</span></div>`).join("") || `<p class="none">Todavía no hay movimientos.</p>`;
+  $("miembros").innerHTML = miembros.map(m => `<div class="item">${avatar(m)}<span><span class="tt">${esc(m.nombre)}</span><br><span class="roles">${roles(m)}</span></span><span class="pmeta">${tareas.filter(t => t.quien === m.id && t.estado !== "hecha").length} abiertas</span></div>`).join("") + `<p class="hint">Cada persona aparece al iniciar sesión por primera vez.</p>`;
+  const q = $("k-quien").value;
+  $("k-quien").innerHTML = `<option value="">Sin asignar</option>` + miembros.map(m => `<option value="${esc(m.id)}">${esc(m.nombre)}</option>`).join("");
+  $("k-quien").value = q;
+}
+function anotar(texto){ cambiosLog.unshift({texto, quien:yo.nombre, fecha:Date.now()}); }
+async function guardarT(t){
+  const antes = tareas.find(x => x.id === t.id);
+  try {
+    const n = yo.demo ? {...t, id:t.id || String(Date.now()), creada:t.creada || Date.now()} : (await equipo("POST", t)).tarea;
+    const i = tareas.findIndex(x => x.id === n.id);
+    i < 0 ? tareas.push(n) : tareas[i] = n;
+    anotar(antes ? `${n.titulo}: ${n.estado}` : `Nueva tarea: ${n.titulo}`);
+    if (yo.demo) guardarDemo();
+    return true;
+  } catch (e) { estado(`No se guardó la tarea: ${e.message}`); return false; }
+  finally { pintarDev(); }
+}
+$("tareas").onchange = e => { const t = tareas.find(x => x.id === e.target.dataset.tk); if (t) guardarT({...t, estado:e.target.value}); };
+$("tareas").onclick = async e => {
+  const b = e.target.closest("[data-tb]"); if (!b) return;
+  if (!b.dataset.armed) { b.dataset.armed = "1"; b.textContent = "¿Seguro?"; return; }
+  const t = tareas.find(t => t.id === b.dataset.tb);
+  try { if (!yo.demo) await equipo("DELETE", {id:t.id}); tareas = tareas.filter(x => x !== t); anotar(`Tarea borrada: ${t.titulo}`); if (yo.demo) guardarDemo(); }
+  catch (err) { estado(`No se pudo borrar: ${err.message}`); }
+  pintarDev();
+};
+$("fk").onsubmit = async e => {
+  e.preventDefault();
+  const titulo = $("k-titulo").value.trim(); if (!titulo) return;
+  if (await guardarT({titulo, quien:$("k-quien").value, estado:$("k-estado").value})) $("fk").reset();
+};
+$("reporte").onclick = async () => {
+  const n = hechas();
+  const texto = [`**Kai · Reporte de desarrollo**`, `${n}/${tareas.length} tareas hechas`,
+    ...tareas.filter(t => t.estado !== "hecha").map(t => `- ${t.titulo} (${t.estado}, ${nombre(t.quien)})`)].join("\n").slice(0, 2000);
+  try { await navigator.clipboard.writeText(texto); estado("Reporte copiado. Pégalo en tu canal de Discord."); }
+  catch { estado("El navegador no permitió copiar el reporte."); }
+};
+
+function abrir(){
+  $("login").hidden = true; $("app").hidden = $("menu").hidden = false; document.body.classList.remove("fuera");
+  const admin = yo.rol === "admin";
+  document.querySelectorAll(".adm").forEach(x => x.hidden = !admin);
+  $("fk").hidden = !admin;
+  $("fk").parentElement.style.gridTemplateColumns = admin ? "" : "minmax(0,1fr)";
+  $("yo").innerHTML = `${avatar(yo)}<span>${esc(yo.nombre)}<br><span class="pmeta">${admin ? "Admin" : "Miembro"}</span></span><button class="btn small" id="salir">Salir</button>`;
+  $("misroles").innerHTML = roles(yo);
+  $("salir").onclick = () => { guardado("kai-discord", ""); location.href = volver; };
+  pintar(); pintarDev(); ir("tareas");
+  if (admin) cargar();
+}
+$("entrar").onclick = () => {
+  const state = crypto.randomUUID(); guardado("kai-state", state);
+  location.href = "https://discord.com/oauth2/authorize?" + new URLSearchParams({client_id:CONFIG.discordClientId, response_type:"token", scope:"identify", redirect_uri:volver, state});
+};
+$("demo").onclick = () => {
+  yo = {id:"demo", nombre:"Demostración", rol:"admin", demo:true, roles:[{nombre:"Ejemplo de rol", color:"#5865f2"}]}; miembros = [yo];
+  try { const g = JSON.parse(localStorage.getItem("kai-demo")); tareas = g.tareas; cambiosLog = g.cambiosLog; } catch {}
+  abrir();
+};
+(async () => {
+  document.body.classList.add("fuera");
+  try { Object.assign(CONFIG, await (await fetch("/api/config")).json()); listo = !!CONFIG.discordClientId; } catch {}
+  if (!listo) {
+    $("login-msg").textContent = "Falta configurar Discord en este panel (ver LEEME.md).";
+    $("entrar").disabled = true; $("demo").hidden = false; return;
+  }
+  const h = new URLSearchParams(location.hash.slice(1));
+  if (h.get("access_token")) {
+    history.replaceState(null, "", volver);
+    if (h.get("state") === guardado("kai-state")) guardado("kai-discord", h.get("access_token"));
+  }
+  sesion = guardado("kai-discord");
+  if (!sesion) return;
+  $("login-msg").textContent = "Entrando…";
+  try { const d = await equipo("GET"); yo = d.yo; miembros = d.miembros; tareas = d.tareas; cambiosLog = d.cambios; abrir(); }
+  catch (e) {
+    if (e.status === 401) guardado("kai-discord", "");
+    $("login-msg").textContent = e.status === 403 ? `Tu cuenta no tiene acceso. Pide al admin que te dé un rol permitido o agregue tu ID: ${e.id}` : "No se pudo iniciar sesión. Intenta de nuevo.";
+  }
+})();
+</script>
+</body>
+</html>

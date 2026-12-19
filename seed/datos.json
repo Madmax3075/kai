@@ -1,0 +1,114 @@
+{
+ "whatsapp": "",
+ "pagoUrl": "",
+ "productos": [
+  {
+   "id": 1,
+   "nombre": "Playera básica",
+   "cat": "Playeras",
+   "precio": 199,
+   "tallas": [
+    "CH",
+    "M",
+    "G",
+    "XG"
+   ],
+   "dibujo": "playera",
+   "color": "#2540e8"
+  },
+  {
+   "id": 2,
+   "nombre": "Playera oversize",
+   "cat": "Playeras",
+   "precio": 249,
+   "tallas": [
+    "M",
+    "G",
+    "XG"
+   ],
+   "dibujo": "playera",
+   "color": "#ff5d47"
+  },
+  {
+   "id": 3,
+   "nombre": "Sudadera con gorro",
+   "cat": "Sudaderas",
+   "precio": 549,
+   "tallas": [
+    "CH",
+    "M",
+    "G",
+    "XG"
+   ],
+   "dibujo": "sudadera",
+   "color": "#2f7d6d"
+  },
+  {
+   "id": 4,
+   "nombre": "Sudadera negra",
+   "cat": "Sudaderas",
+   "precio": 579,
+   "tallas": [
+    "M",
+    "G"
+   ],
+   "dibujo": "sudadera",
+   "color": "#232733"
+  },
+  {
+   "id": 5,
+   "nombre": "Jeans rectos",
+   "cat": "Pantalones",
+   "precio": 499,
+   "tallas": [
+    "28",
+    "30",
+    "32",
+    "34"
+   ],
+   "dibujo": "pantalon",
+   "color": "#4b6b9b"
+  },
+  {
+   "id": 6,
+   "nombre": "Pantalón cargo",
+   "cat": "Pantalones",
+   "precio": 529,
+   "tallas": [
+    "28",
+    "30",
+    "32",
+    "34"
+   ],
+   "dibujo": "pantalon",
+   "color": "#8a7a52"
+  },
+  {
+   "id": 7,
+   "nombre": "Gorra Kai",
+   "cat": "Accesorios",
+   "precio": 179,
+   "tallas": [
+    "Única"
+   ],
+   "dibujo": "gorra",
+   "color": "#2540e8"
+  },
+  {
+   "id": 8,
+   "nombre": "Bolsa de tela",
+   "cat": "Accesorios",
+   "precio": 129,
+   "tallas": [
+    "Única"
+   ],
+   "dibujo": "bolsa",
+   "color": "#e0a526"
+  }
+ ],
+ "slider": [
+  2,
+  3,
+  7
+ ]
+}
